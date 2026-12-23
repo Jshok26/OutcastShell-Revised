@@ -1,62 +1,78 @@
-async function createCustomer() {
-  await fetch(`/customer`, {
+async function createActivity() {
+
+ const city = document.getElementById('city').value;
+
+const locationData = await fetch(`/geocode?city=${encodeURIComponent(city)}`)
+  .then((result) => result.json());
+console.log(locationData); 
+if (!locationData.results || locationData.results.length === 0) {
+  alert('City not found'); 
+  return;
+}
+const location = locationData.results[0];
+
+  await fetch(`/activities`, {
     method: 'POST',
     body: JSON.stringify({
-      firstName: `${document.getElementById('firstName').value}`,
-      lastName: `${document.getElementById('lastName').value}`,
-      state: `${document.getElementById('state').value}`,
-    }),
+    city: location.name,
+   latitude: location.latitude,
+   longitude: location.longitude,
+   timezone: location.timezone,
+   activity: document.getElementById('activity').value,
+   activity_time: document.getElementById('activityTime').value,
+   }),
+
     headers: {
       'content-type': 'application/json',
     },
   }).then((result) => result.json());
 
-  await loadCustomerData();
+  await loadActivityData();
 }
 
-async function loadCustomerData() {
-  await fetch('/customers')
+async function loadActivityData() {
+  await fetch('/activities')
     .then((result) => result.json())
     .then((resultJson) => {
       console.log(`Result JSON`, resultJson);
       const table = document.createElement('table');
-      table.setAttribute('id', 'customerInfoTable');
+      table.setAttribute('id', 'activityInfoTable');
       const tableRow = document.createElement('tr');
 
-      const tableHeadingFirstName = document.createElement('th');
-      tableHeadingFirstName.innerHTML = 'First Name';
+      const tableHeadingCity = document.createElement('th');
+      tableHeadingCity.innerHTML = 'City';
 
-      const tableHeadingLastName = document.createElement('th');
-      tableHeadingLastName.innerHTML = 'Last Name';
+      const tableHeadingActivity = document.createElement('th');
+      tableHeadingActivity.innerHTML = 'Activity';
 
-      const tableHeadingState = document.createElement('th');
-      tableHeadingState.innerHTML = 'State';
+      const tableHeadingTime = document.createElement('th');
+      tableHeadingTime.innerHTML = 'Date and Time';
 
-      tableRow.appendChild(tableHeadingFirstName);
-      tableRow.appendChild(tableHeadingLastName);
-      tableRow.appendChild(tableHeadingState);
+      tableRow.appendChild(tableHeadingCity);
+      tableRow.appendChild(tableHeadingActivity);
+      tableRow.appendChild(tableHeadingTime);
 
       table.appendChild(tableRow);
 
       // Add Data to the table
       resultJson.forEach((customer) => {
-        const customerTableRow = document.createElement('tr');
-        const customerTableFirstName = document.createElement('td');
-        const customerTableLastName = document.createElement('td');
-        const customerTableState = document.createElement('td');
+        const activityTableRow = document.createElement('tr');
+        const activityTableCity = document.createElement('td');
+        const activityTableActivity = document.createElement('td');
+        const activityTableTime = document.createElement('td');
 
-        customerTableFirstName.innerHTML = customer['customer_first_name'];
-        customerTableLastName.innerHTML = customer['customer_last_name'];
-        customerTableState.innerHTML = customer['customer_state'];
+        activityTableCity.innerHTML = customer['city'];
+        activityTableActivity.innerHTML = customer['activity'];
+        activityTableTime.innerHTML = customer['activity_time'];
 
-        customerTableRow.appendChild(customerTableFirstName);
-        customerTableRow.appendChild(customerTableLastName);
-        customerTableRow.appendChild(customerTableState);
+        activityTableRow.appendChild(activityTableCity);
+        activityTableRow.appendChild(activityTableActivity);
+        activityTableRow.appendChild(activityTableTime);
 
-        table.appendChild(customerTableRow);
+        table.appendChild(activityTableRow);
       });
 
-      const preExistingTable = document.getElementById('customerInfoTable');
+      const preExistingTable = document.getElementById('activityInfoTable');
       if (preExistingTable) {
         preExistingTable.remove();
       }
@@ -65,4 +81,4 @@ async function loadCustomerData() {
     });
 }
 
-window.onload = loadCustomerData;
+window.onload = loadActivityData;
