@@ -1,24 +1,23 @@
 <html>
-
 <head>
-    <title>Our Customers!</title>
-    <script src="Customers.js" defer></script>
+    <title>OutcastShell</title>
+    <script src="planner.js" defer></script>
 </head>
 
 <body>
-    <h1>Our Customers!</h1>
-    <form onsubmit="createCustomer(); return false;">
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" required>
-        <br>
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" required>
-        <br>
-        <label for="state">State:</label>
-        <input type="text" id="state" maxlength="2" required>
-        <br>
-        <br>
-        <input type="submit" name="Add Customer">
+    <h1>Activity Planner</h1>
+    <form onsubmit="createActivity(); return false;"></form>
+        <label for="city">City:</label>
+<input type="text" id="city" required>
+<br>
+<label for="activity">Activity:</label>
+<input type="text" id="activity" required>
+<br>
+<label for="activityTime">Date and Time:</label>
+<input type="datetime-local" id="activityTime" required>
+<br>
+<br>
+<input type="submit" value="Save Activity">
     </form>
 </body>
 
