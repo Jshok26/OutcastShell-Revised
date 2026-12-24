@@ -45,7 +45,7 @@ SUPABASE_KEY=your_supabase_key
 
 The backend uses this information to connect to Supabase and retrieve and save activities.
 
-### How to install
+## How to install
 
 1. Clone the GitHub repository.
 2. Open the project folder in Visual Studio Code.
