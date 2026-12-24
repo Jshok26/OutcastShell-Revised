@@ -1,6 +1,7 @@
 <html>
 <head>
     <title>OutcastShell</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -8,6 +9,13 @@
 </head>
 
 <body>
+    
+    <nav>
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/planner.html">Activity Planner</a>
+</nav>
+
     <h1>Activity Planner</h1>
     <form onsubmit="createActivity(); return false;"></form>
     <button type="button" onclick="loadWeather()">Check Weather</button>
