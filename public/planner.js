@@ -106,4 +106,10 @@ document.getElementById('weatherInfo').innerHTML = `
 `;
 }
 
+flatpickr('#activityTime', {
+  enableTime: true,
+  dateFormat: 'Y-m-d H:i'
+});
+
+
 window.onload = loadActivityData;
