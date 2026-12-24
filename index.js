@@ -91,6 +91,32 @@ if (typeof latitude !== 'number' || typeof longitude !== 'number' ||
     res.json(data);
   }
 });
+app.get('/geocode', async (req, res) => {
+  const city = req.query.city;
+
+  try {
+    const response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      res.statusCode = 500;
+      res.json({
+        message: 'An error occurred when searching for this city',
+      });
+    } else {
+      res.json(data);
+    }
+  } catch (error) {
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when retrieving this city data',
+    });
+  }
+});
+
 app.get('/weather', async (req, res) => {
 const latitude = req.query.latitude;
 const longitude = req.query.longitude;
