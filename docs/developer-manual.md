@@ -13,6 +13,37 @@ Before running the application, developers will need:
 - Visual Studio Code
 - A Supabase account
 - Git
+- 
+## How to setup Supabase
+
+1. Create an account on https://supabase.com/.
+2. Create a new Supabase project.
+3. Open the SQL Editor in the Supabase dashboard.
+4. Create a table named `saved_items` with the following columns:
+
+| Column | Data Type | Requirements |
+|---|---|---|
+| id | uuid | Primary key, default: gen_random_uuid() |
+| kind | text | Required, either plan or favorite |
+| city | text | Required, 1–180 characters |
+| latitude | double precision | Required, between -90 and 90 |
+| longitude | double precision | Required, between -180 and 180 |
+| timezone | text | Required |
+| activity | text | Required for planned activities |
+| activity_time | timestamp without time zone | Required for planned activities |
+| created_at | timestamptz | Default: now() |
+
+ favorite locations, activity and activity_time must be null.
+
+5. Find the project URL and API key in the Supabase dashboard.
+6. Create a `.env` file in the main project folder and add:
+
+```env
+SUPABASE_URL=your_supabase_url
+SUPABASE_KEY=your_supabase_key
+```
+
+The backend uses this information to connect to Supabase and retrieve and save activities.
 
 ### How to install
 
