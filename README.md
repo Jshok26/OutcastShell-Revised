@@ -40,6 +40,7 @@ OutcastShell is intended for modern browsers such as Google Chrome, Microsoft Ed
 - Flatpickr
 
 ## Developer Manual
+[View the Developer Manual](docs/developer-manual.md)
 ## Installation
 
 Before running the application, developers will need:
