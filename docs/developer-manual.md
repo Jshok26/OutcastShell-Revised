@@ -13,7 +13,7 @@ Before running the application, developers will need:
 - Visual Studio Code
 - A Supabase account
 - Git
-- 
+  
 ## How to setup Supabase
 
 1. Create an account on https://supabase.com/.
