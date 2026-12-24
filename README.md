@@ -6,7 +6,9 @@ OutcastShell is a web application designed to help users plan outdoor activities
 
 - Rushan Heaven
 - Jana Shokry
-
+  
+## Application URL
+[OutcastShell](outcastshellrevised.vercel.app)
 ## Features
 
 - Search for a city
