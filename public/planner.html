@@ -7,6 +7,12 @@
 <body>
     <h1>Activity Planner</h1>
     <form onsubmit="createActivity(); return false;"></form>
+    <h2>Current Weather</h2>
+    <button onclick="loadWeather()">Check Weather</button>
+    <div id="weatherInfo"></div>
+
+    <h2>Saved Activities</h2>
+
         <label for="city">City:</label>
 <input type="text" id="city" required>
 <br>

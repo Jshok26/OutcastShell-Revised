@@ -80,5 +80,30 @@ async function loadActivityData() {
       document.body.appendChild(table);
     });
 }
+async function loadWeather() {
+  const city = document.getElementById('city').value;
+
+  const locationData = await fetch(`/geocode?city=${encodeURIComponent(city)}`)
+    .then((result) => result.json());
+
+  if (!locationData.results || locationData.results.length === 0) {
+    alert('City not found');
+    return;
+  }
+
+  const location = locationData.results[0];
+  const weatherData = await fetch(`/weather?latitude=${location.latitude}&longitude=${location.longitude}`)
+  .then((result) => result.json());
+
+console.log(weatherData);
+const weather = weatherData.current;
+
+document.getElementById('weatherInfo').innerHTML = `
+  <p>Temperature: ${weather.temperature_2m} °F</p>
+  <p>Humidity: ${weather.relative_humidity_2m}%</p>
+  <p>Precipitation: ${weather.precipitation} mm</p>
+  <p>Wind Speed: ${weather.wind_speed_10m} mph</p>
+`;
+}
 
 window.onload = loadActivityData;
