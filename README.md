@@ -68,7 +68,7 @@ Before running the application, developers will need:
 
 The .env file should not be uploaded to GitHub because it contains database credentials.
 
-### How to setup Supabase
+## How to setup Supabase
 
 1. Create an account on https://supabase.com/.
 2. Create a new Supabase project.
