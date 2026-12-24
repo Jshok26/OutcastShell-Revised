@@ -1,0 +1,81 @@
+body {
+    font-family: Bookman, "URW Bookman L", serif;
+    background-color: #e6f1f5;
+    color: #173b57;
+    margin: 0;
+    padding: 25px;
+}
+
+nav {
+    background-color: #173b57;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+h1 {
+    font-family: "Bookman Old Style", Bookman, "URW Bookman L", serif;
+    font-size: 55px;
+    font-weight: 900;
+    color: #173b57;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.shell {
+    color: #39765c;
+}
+
+h2 {
+    font-size: 26px;
+    color: #39765c;
+}
+
+button, input[type="submit"] {
+    background-color: #39765c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+input {
+    padding: 8px;
+    margin: 8px;
+    border: 1px solid #39765c;
+    border-radius: 5px;
+    font-family: Bookman, "URW Bookman L", serif;
+}
+
+canvas {
+    max-width: 800px;
+    margin: 20px auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #173b57;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    background-color: #dcebe1;
+    padding: 10px;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #39765c;
+}
