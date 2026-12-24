@@ -3,15 +3,17 @@
     <title>OutcastShell</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="planner.js" defer></script>
 </head>
 
 <body>
     <h1>Activity Planner</h1>
     <form onsubmit="createActivity(); return false;"></form>
-    <h2>Current Weather</h2>
-    <button onclick="loadWeather()">Check Weather</button>
+    <button type="button" onclick="loadWeather()">Check Weather</button>
     <div id="weatherInfo"></div>
+    <h2>Hourly Temperature Forecast</h2>
+    <canvas id="weatherChart"></canvas>
 
     <h2>Saved Activities</h2>
 

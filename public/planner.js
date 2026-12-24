@@ -92,7 +92,7 @@ async function loadWeather() {
   }
 
   const location = locationData.results[0];
-  const weatherData = await fetch(`/weather?latitude=${location.latitude}&longitude=${location.longitude}`)
+  const weatherData = await fetch(`/weather?latitude=${location.latitude}&longitude=${location.longitude}`, { cache: 'no-store' })
   .then((result) => result.json());
 
 console.log(weatherData);
@@ -104,6 +104,23 @@ document.getElementById('weatherInfo').innerHTML = `
   <p>Precipitation: ${weather.precipitation} mm</p>
   <p>Wind Speed: ${weather.wind_speed_10m} mph</p>
 `;
+const oldChart = Chart.getChart('weatherChart');
+
+if (oldChart) {
+  oldChart.destroy();
+}
+const ctx = document.getElementById('weatherChart');
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: weatherData.hourly.time,
+    datasets: [{
+      label: 'Temperature (°F)',
+      data: weatherData.hourly.temperature_2m
+    }]
+  }
+});
 }
 
 flatpickr('#activityTime', {
